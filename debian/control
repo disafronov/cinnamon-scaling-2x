@@ -1,0 +1,15 @@
+Source: cinnamon-scaling-2x
+Section: x11
+Priority: optional
+Maintainer: Dmitrii Safronov <dhameoelin@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/disafronov/cinnamon-scaling-2x
+
+Package: cinnamon-scaling-2x
+Architecture: all
+Depends: ${misc:Depends}, cinnamon, cinnamon-desktop-data, libglib2.0-bin, bash
+Description: Double text and window decoration scaling for Cinnamon
+ Provides 2x text and GTK3 window decoration scaling while
+ preserving the native desktop resolution and coordinate space.
