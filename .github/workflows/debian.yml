@@ -6,6 +6,10 @@ name: Debian
     branches:
       - main
       - rc
+    paths:
+      - '.github/workflows/debian.yml'
+      - 'debian/**'
+      - 'src/**'
   release:
     types:
       - published
