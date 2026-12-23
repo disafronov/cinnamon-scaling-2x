@@ -1,3 +1,11 @@
+cinnamon-scaling-2x (1.1.0) unstable; urgency=medium
+
+  * 1.1.0 (2026-12-23)
+  * Features
+  * support GTK4 and libadwaita window decorations (65ebaa8)
+
+ -- Dmitrii Safronov <dhameoelin@gmail.com>  Wed, 23 Dec 2026 19:43:21 +0000
+
 cinnamon-scaling-2x (1.0.1) unstable; urgency=medium
 
   * 1.0.1 (2026-12-23)
