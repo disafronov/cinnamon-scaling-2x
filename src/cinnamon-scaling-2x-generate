@@ -3,8 +3,8 @@ set -euo pipefail
 shopt -s nullglob dotglob
 
 SOURCE=/usr/share/themes
-TARGET=/usr/local/share/themes
-PROFILE=/usr/local/share/cinnamon-scaling-2x
+TARGET=/var/lib/cinnamon-scaling-2x/themes
+PROFILE=/usr/share/cinnamon-scaling-2x
 MARKER=.cinnamon-scaling-2x
 
 test -d "$SOURCE"

@@ -1,0 +1,13 @@
+case "${DESKTOP_SESSION:-}" in
+    cinnamon|cinnamon-*)
+        if [ -d /var/lib/cinnamon-scaling-2x/themes ]; then
+            case ":${XDG_DATA_DIRS:-}:" in
+                *:/var/lib/cinnamon-scaling-2x:*)
+                    ;;
+                *)
+                    export XDG_DATA_DIRS="/var/lib/cinnamon-scaling-2x:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+                    ;;
+            esac
+        fi
+        ;;
+esac
