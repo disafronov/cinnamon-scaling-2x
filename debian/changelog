@@ -1,3 +1,11 @@
+cinnamon-scaling-2x (1.0.1) unstable; urgency=medium
+
+  * 1.0.1 (2026-12-23)
+  * Bug Fixes
+  * scale GTK3 client-side window decorations (ebcf243)
+
+ -- Dmitrii Safronov <dhameoelin@gmail.com>  Wed, 23 Dec 2026 16:30:14 +0000
+
 cinnamon-scaling-2x (1.0.0) unstable; urgency=medium
 
   * 1.0.0 (2026-12-23)
