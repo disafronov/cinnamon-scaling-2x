@@ -1,20 +1,57 @@
-# semantic-basic-template
+# cinnamon-scaling-2x
 
-This template repository publishes releases from `main`. Stable template tags
-drive automatic propagation to consumers.
+A Debian package for Cinnamon that doubles text and GTK3 window decoration scaling while preserving the native desktop resolution and coordinate space.
 
-The shared `.github/workflows/semantic.yml` validates pull requests targeting
-`main` and optional `rc`, and runs semantic-release on pushes to those branches.
+Unlike fractional desktop scaling, this approach does not require rendering the entire desktop at a larger resolution and downsampling it.
 
-Maintenance releases run weekly on Mondays at 03:23 UTC and can also be
-triggered manually on `main` using `workflow_dispatch`.
-They publish accumulated production dependency updates using `--maintenance`.
-If no release-worthy changes exist, the run completes without publishing.
-Maintenance and regular releases share the same concurrency group.
+## Installation
 
-Configure `SEMANTIC_RELEASE_TOKEN` with a suitable personal access token
-and permissions. The token is required for release jobs and allows
-release-created pushes and tags to trigger downstream GitHub Actions
-workflows.
+Download the appropriate `.deb` from [GitHub Releases](https://github.com/disafronov/cinnamon-scaling-2x/releases), then install it with:
 
-The former `release` branch and its automatic synchronization to `main` are no longer supported.
+```sh
+sudo apt install ./cinnamon-scaling-2x_*_all.deb
+```
+
+Run this command in a directory containing only the intended package. Log out and back in to apply the session environment changes.
+
+## How it works
+
+- Sets the default Cinnamon text scaling factor to 2.0 using a GSettings schema override. Existing user overrides remain effective.
+- Generates GTK3 theme overlays for installed system themes, enlarging default window title bars and their control buttons.
+- Makes the overlays available through the Cinnamon X11 session environment without modifying the original themes.
+- Regenerates overlays when system themes change through a dpkg trigger.
+
+## Scope and limitations
+
+Designed for Cinnamon on X11, tested on Linux Mint. Wayland support has not been validated. This is not a general-purpose HiDPI solution: application-specific scaling, client-side decorations outside the targeted GTK3 selectors, and applications launched with a different session environment may behave differently.
+
+If an existing text scaling preference overrides the package default, reset it as your desktop user:
+
+```sh
+gsettings reset org.cinnamon.desktop.interface text-scaling-factor
+```
+
+## Removal
+
+```sh
+sudo apt remove cinnamon-scaling-2x
+```
+
+Log out and back in. Generated overlays are removed with the package; existing user settings are not forcibly changed.
+
+## Build from source
+
+On a Debian-based build environment:
+
+```sh
+sudo apt install dpkg-dev debhelper
+dpkg-buildpackage -b -us -uc
+```
+
+The resulting Debian package is created in the parent directory.
+
+Pull requests build downloadable CI artifacts. Published GitHub releases also receive the built Debian packages. Debian prerelease versions use the tilde convention (for example, `1.0.0~rc.1`); GitHub may normalize the asset filename without changing the package version.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
