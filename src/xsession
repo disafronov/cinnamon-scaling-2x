@@ -9,5 +9,14 @@ case "${DESKTOP_SESSION:-}" in
                     ;;
             esac
         fi
+        if [ -d /usr/share/cinnamon-scaling-2x/libadwaita/Adwaita-empty ]; then
+            case ":${G_RESOURCE_OVERLAYS:-}:" in
+                *:/org/gtk/libgtk/theme/Adwaita-empty=*:*)
+                    ;;
+                *)
+                    export G_RESOURCE_OVERLAYS="/org/gtk/libgtk/theme/Adwaita-empty=/usr/share/cinnamon-scaling-2x/libadwaita/Adwaita-empty${G_RESOURCE_OVERLAYS:+:$G_RESOURCE_OVERLAYS}"
+                    ;;
+            esac
+        fi
         ;;
 esac

@@ -1,4 +1,6 @@
 src/cinnamon-scaling-2x-generate usr/sbin/
-src/decorations.css usr/share/cinnamon-scaling-2x/
+src/gtk-3.0 usr/share/cinnamon-scaling-2x/
+src/gtk-4.0 usr/share/cinnamon-scaling-2x/
+src/libadwaita usr/share/cinnamon-scaling-2x/
 src/xsession usr/share/cinnamon-scaling-2x/
 src/90_cinnamon-scaling-2x.gschema.override usr/share/glib-2.0/schemas/
