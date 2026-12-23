@@ -1,0 +1,14 @@
+headerbar.default-decoration,
+.titlebar.default-decoration {
+    min-height: 40px;
+}
+
+headerbar.default-decoration button.titlebutton,
+.titlebar.default-decoration button.titlebutton {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    margin: 0;
+    background-size: 36px 36px;
+    -gtk-icon-transform: scale(2);
+}
