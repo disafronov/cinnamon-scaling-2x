@@ -1,0 +1,25 @@
+windowcontrols button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    margin: 0;
+}
+
+windowcontrols button.close,
+windowcontrols button.maximize,
+windowcontrols button.minimize,
+windowcontrols button.close:hover,
+windowcontrols button.maximize:hover,
+windowcontrols button.minimize:hover,
+windowcontrols button.close:active,
+windowcontrols button.maximize:active,
+windowcontrols button.minimize:active,
+windowcontrols button.close:checked,
+windowcontrols button.maximize:checked,
+windowcontrols button.minimize:checked {
+    background-size: 40px 40px;
+}
+
+windowcontrols button image {
+    -gtk-icon-size: 32px;
+}

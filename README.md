@@ -1,6 +1,6 @@
 # cinnamon-scaling-2x
 
-A Debian package for Cinnamon that doubles text and GTK3 window decoration scaling while preserving the native desktop resolution and coordinate space.
+A Debian package for Cinnamon that doubles text and GTK3, GTK4 and libadwaita window decoration scaling while preserving the native desktop resolution and coordinate space.
 
 Unlike fractional desktop scaling, this approach does not require rendering the entire desktop at a larger resolution and downsampling it.
 
@@ -17,13 +17,16 @@ Run this command in a directory containing only the intended package. Log out an
 ## How it works
 
 - Sets the default Cinnamon text scaling factor to 2.0 using a GSettings schema override. Existing user overrides remain effective.
-- Generates GTK3 theme overlays for installed system themes, enlarging default window title bars and their control buttons.
+- Generates GTK3 and GTK4 theme overlays for installed system themes, enlarging default window title bars and their control buttons.
 - Makes the overlays available through the Cinnamon X11 session environment without modifying the original themes.
+- Extends libadwaita window decorations through a GLib resource overlay.
 - Regenerates overlays when system themes change through a dpkg trigger.
 
 ## Scope and limitations
 
-Designed for Cinnamon on X11, tested on Linux Mint. Wayland support has not been validated. This is not a general-purpose HiDPI solution: application-specific scaling, client-side decorations outside the targeted GTK3 selectors, and applications launched with a different session environment may behave differently.
+Designed for Cinnamon on X11, tested on Linux Mint. Wayland support has not been validated. This is not a general-purpose HiDPI solution: application-specific scaling, client-side decorations outside the targeted GTK3 and GTK4 selectors, and applications launched with a different session environment may behave differently.
+
+Theme overlays target the `gtk-3.0` and `gtk-4.0` directories. Version-specific theme directories are not modified. The libadwaita overlay relies on the internal `Adwaita-empty` resource and GLib's `G_RESOURCE_OVERLAYS` mechanism.
 
 If an existing text scaling preference overrides the package default, reset it as your desktop user:
 
