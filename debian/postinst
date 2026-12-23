@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    configure|triggered)
+        /usr/sbin/cinnamon-scaling-2x-generate
+        ;;
+esac
+
+#DEBHELPER#

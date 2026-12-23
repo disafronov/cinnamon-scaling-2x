@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+set -euo pipefail
+shopt -s nullglob dotglob
+
+SOURCE=/usr/share/themes
+TARGET=/var/lib/cinnamon-scaling-2x/themes
+PROFILE=/usr/share/cinnamon-scaling-2x
+MARKER=.cinnamon-scaling-2x
+
+test -d "$SOURCE"
+test -f "$PROFILE/decorations.css"
+
+install -d -m 755 "$TARGET"
+
+is_managed() {
+    [[ -d "$1" && ! -L "$1" &&
+       -f "$1/$MARKER" && ! -L "$1/$MARKER" ]]
+}
+
+for base in "$SOURCE"/*; do
+    [[ -d "$base" ]] || continue
+    [[ -f "$base/gtk-3.0/gtk.css" ]] || continue
+
+    name=${base##*/}
+    theme="$TARGET/$name"
+
+    if [[ -e "$theme" || -L "$theme" ]]; then
+        if ! is_managed "$theme"; then
+            printf 'SKIP: %s (unmanaged)\n' "$name"
+            continue
+        fi
+    fi
+
+    staging=$(mktemp -d "$TARGET/.scaling-build.XXXXXXXX")
+    trap 'rm -rf -- "$staging"' EXIT
+
+    chmod 755 "$staging"
+    install -d -m 755 "$staging/gtk-3.0"
+
+    for path in "$base"/*; do
+        component=${path##*/}
+        [[ "$component" != gtk-3.0 ]] || continue
+        ln -s -- "$path" "$staging/$component"
+    done
+
+    for path in "$base/gtk-3.0/"*; do
+        component=${path##*/}
+
+        case "$component" in
+            gtk.css|gtk-dark.css)
+                [[ -f "$path" ]] || continue
+
+                printf '@import url("%s");\n@import url("%s");\n' \
+                    "$path" \
+                    "$PROFILE/decorations.css" \
+                    > "$staging/gtk-3.0/$component"
+                ;;
+            *)
+                ln -s -- "$path" "$staging/gtk-3.0/$component"
+                ;;
+        esac
+    done
+
+    printf '%s\n' "$base" > "$staging/$MARKER"
+
+    if is_managed "$theme"; then
+        rm -rf -- "$theme"
+    fi
+
+    mv -T -- "$staging" "$theme"
+    trap - EXIT
+
+    printf 'GENERATED: %s\n' "$name"
+done
+
+for theme in "$TARGET"/*; do
+    is_managed "$theme" || continue
+
+    name=${theme##*/}
+
+    if [[ ! -f "$SOURCE/$name/gtk-3.0/gtk.css" ]]; then
+        rm -rf -- "$theme"
+        printf 'REMOVED: %s (source missing)\n' "$name"
+    fi
+done
