@@ -3,6 +3,7 @@ name: Debian
 
 "on":
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     branches:
       - main
       - rc
@@ -16,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     name: Build
     runs-on: ${{ vars.RUNNER_LABEL || (github.event.repository.private && vars.RUNNER_LABEL_PRIVATE) || 'ubuntu-latest' }}
     permissions:
@@ -70,6 +72,8 @@ jobs:
           name: debian-packages
           path: artifacts/*.deb
           if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
 
   publish:
     name: Publish
