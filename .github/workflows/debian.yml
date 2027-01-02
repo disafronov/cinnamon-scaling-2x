@@ -19,7 +19,7 @@ jobs:
   build:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     name: Build
-    runs-on: ${{ vars.RUNNER_LABEL || (github.event.repository.private && vars.RUNNER_LABEL_PRIVATE) || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event.repository.private && vars.RUNNER_LABEL) || 'ubuntu-latest' }}
     permissions:
       contents: read
     steps:
@@ -79,7 +79,7 @@ jobs:
     name: Publish
     needs: build
     if: github.event_name == 'release'
-    runs-on: ${{ vars.RUNNER_LABEL || (github.event.repository.private && vars.RUNNER_LABEL_PRIVATE) || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event.repository.private && vars.RUNNER_LABEL) || 'ubuntu-latest' }}
     permissions:
       contents: write
     steps:
